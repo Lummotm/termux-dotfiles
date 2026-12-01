@@ -54,6 +54,8 @@ if [ "$FORCE_EXTERNAL" = true ]; then
 elif [ "$FORCE_LOCAL" = true ]; then
   echo "[F-LOC] Forzando local. Aplastando el remoto..."
 
+  python3 scripts/iamge_compresion.py
+
   git rebase --abort >/dev/null 2>&1 || true
   git merge --abort >/dev/null 2>&1 || true
   git checkout main >/dev/null 2>&1 || true
@@ -63,6 +65,8 @@ elif [ "$FORCE_LOCAL" = true ]; then
   git push origin main --force
 
 else
+  python3 scripts/iamge_compresion.py
+
   git add -A
   if ! git diff --cached --quiet; then
     git commit -m "$COMMIT_MESSAGE"
